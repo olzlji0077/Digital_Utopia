@@ -1,0 +1,1376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paradises on Screen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #e3e0d7;
+  color: #20211e;
+  font-family: 'DM Sans', sans-serif;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: #a38c9e;
+  z-index: 100;
+}
+
+.side-nav {
+  position: fixed;
+  left: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.side-nav a {
+  color: #77766e;
+  text-decoration: none;
+  font: 10px 'DM Mono', monospace;
+  transition: .2s;
+}
+
+.side-nav a:hover {
+  color: #171815;
+}
+
+.top {
+  position: absolute;
+  top: 25px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  z-index: 2;
+}
+
+.hero {
+  min-height: 100vh;
+  padding: 130px 9% 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  background: #22231f;
+  color: #e8e5dc;
+  overflow: hidden;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  opacity: .35;
+}
+
+.hero-image img {
+  height: 100%;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #22231f 5%, transparent 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.kicker,
+.chapter-label {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 12vw, 150px);
+  line-height: .85;
+  letter-spacing: -8px;
+  font-weight: 500;
+  margin: 40px 0;
+}
+
+.hero h1 em {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  color: #c0aebc;
+}
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.hero-bottom p {
+  max-width: 360px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #c2c0b7;
+}
+
+.hero-bottom a {
+  color: #e8e5dc;
+  font: 10px 'DM Mono', monospace;
+  text-decoration: none;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 8px;
+}
+
+.chapter {
+  padding: 130px 12% 130px 16%;
+  position: relative;
+}
+
+.chapter.dark {
+  background: #242521;
+  color: #e8e5dc;
+}
+
+.chapter-label {
+  color: #96869a;
+}
+
+.chapter h2 {
+  font-size: clamp(42px, 7vw, 85px);
+  font-weight: 500;
+  letter-spacing: -4px;
+  line-height: 1;
+  margin: 20px 0 30px;
+}
+
+.chapter h2 em {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+.lead {
+  max-width: 500px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #77766e;
+  margin-bottom: 65px;
+}
+
+.dark .lead {
+  color: #aaa99f;
+}
+
+.visual {
+  width: 100%;
+  height: min(65vw, 580px);
+  position: relative;
+  overflow: hidden;
+  background: #77766e;
+}
+
+.visual img {
+  width: 100%;
+  height: 100%;
+  transition: transform 1s;
+}
+
+.visual:hover img {
+  transform: scale(1.035);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 12px;
+  font: 10px 'DM Mono', monospace;
+  color: #77766e;
+}
+
+.dark .caption {
+  color: #aaa99f;
+}
+
+.note {
+  position: absolute;
+  z-index: 2;
+  width: 25px;
+  height: 25px;
+  border: 1px solid white;
+  border-radius: 50%;
+  color: white;
+  background: #292a27;
+  display: grid;
+  place-items: center;
+  font: 10px 'DM Mono', monospace;
+}
+
+.note-info {
+  display: none;
+  position: absolute;
+  top: 32px;
+  left: 18px;
+  width: 190px;
+  background: #e3e0d7;
+  color: #222;
+  padding: 14px;
+  font: 11px 'DM Sans', sans-serif;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.note.open .note-info {
+  display: block;
+}
+
+.text-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  margin-top: 85px;
+}
+
+.text-row h3 {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.text-row p {
+  color: #77766e;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 400px;
+}
+
+.dark .text-row p {
+  color: #aaa99f;
+}
+
+.small-image {
+  width: 68%;
+  height: 320px;
+  margin: 80px 0 0 auto;
+  overflow: hidden;
+}
+
+.small-image img {
+  height: 100%;
+}
+
+/* Official artwork preview */
+
+.artwork-preview {
+  width: 230px;
+  margin: -75px 4% 70px auto;
+  position: relative;
+  z-index: 3;
+  cursor: default;
+  background: #292a27;
+  padding: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  transform: rotate(2deg);
+  transition: none;
+}
+
+.artwork-preview:hover {
+  transform: rotate(2deg);
+}
+
+.artwork-preview img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+
+.artwork-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  color: #d4d0c6;
+  font: 8px 'DM Mono', monospace;
+  padding: 5px 0 8px;
+}
+
+/* Artwork popup */
+
+.artwork-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10,10,10,.94);
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 50px 8%;
+}
+
+.artwork-modal.show {
+  display: flex;
+}
+
+.artwork-modal img {
+  max-width: 1000px;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.artwork-modal p {
+  color: #ccc;
+  font: 10px 'DM Mono', monospace;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.close-artwork {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+/* Film archive */
+
+.archive {
+  padding: 120px 12% 140px 16%;
+  background: #c9c5ba;
+}
+
+.archive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 50px;
+}
+
+.archive h2 {
+  font-size: clamp(40px, 6vw, 75px);
+  font-weight: 500;
+  letter-spacing: -3px;
+}
+
+.archive-intro {
+  max-width: 300px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #65645c;
+}
+
+.film-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+}
+
+.film-list {
+  border-top: 1px solid #77766e;
+}
+
+.film-choice {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #99958a;
+  background: transparent;
+  padding: 20px 5px;
+  display: flex;
+  justify-content: space-between;
+  color: #77766e;
+  font-size: 15px;
+  transition: .2s;
+}
+
+.film-choice:hover,
+.film-choice.active {
+  color: #20211e;
+  padding-left: 15px;
+}
+
+.film-choice span:last-child {
+  font: 10px 'DM Mono', monospace;
+}
+
+.film-preview {
+  min-height: 430px;
+  position: relative;
+  background: #292a27;
+  color: #eee;
+  overflow: hidden;
+}
+
+.film-preview img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: .65;
+  transition: opacity .3s;
+}
+
+.film-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0,0,0,.85), transparent 85%);
+}
+
+.film-info {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  left: 30px;
+  right: 30px;
+}
+
+.film-info small {
+  font: 10px 'DM Mono', monospace;
+}
+
+.film-info h3 {
+  font-size: 38px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.film-info p {
+  max-width: 400px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #ddd;
+}
+
+.film-info a {
+  display: inline-block;
+  margin-top: 20px;
+  color: white;
+  font: 10px 'DM Mono', monospace;
+}
+
+/* Comparison */
+
+.comparison {
+  padding: 130px 12% 140px 16%;
+  background: #22231f;
+  color: #e8e5dc;
+}
+
+.comparison h2 {
+  font-size: clamp(40px, 7vw, 85px);
+  font-weight: 500;
+  letter-spacing: -4px;
+}
+
+.comparison-intro {
+  color: #aaa99f;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 450px;
+  margin: 25px 0 60px;
+}
+
+.compare-image {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.compare-image img {
+  height: 330px;
+}
+
+.compare-image figcaption {
+  font: 10px 'DM Mono', monospace;
+  margin-top: 12px;
+  color: #aaa99f;
+}
+
+.toggle {
+  margin-top: 65px;
+  border-top: 1px solid #555;
+  padding-top: 25px;
+}
+
+.toggle-labels {
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'DM Mono', monospace;
+}
+
+input[type=range] {
+  width: 100%;
+  margin: 25px 0;
+  accent-color: #bba7b8;
+}
+
+#comparison-text {
+  text-align: center;
+  font: italic 24px 'Playfair Display', serif;
+  color: #c4b3c3;
+  min-height: 35px;
+}
+
+/* Ending */
+
+.ending {
+  min-height: 85vh;
+  padding: 140px 12% 100px 16%;
+  background: #d8d4ca;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ending h2 {
+  font-size: clamp(42px, 7vw, 85px);
+  line-height: 1.12;
+  letter-spacing: -4px;
+  font-weight: 500;
+  max-width: 900px;
+}
+
+.ending h2 em {
+  font-family: 'Playfair Display', serif;
+}
+
+.ending p {
+  margin-top: 35px;
+  color: #77766e;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+footer {
+  padding: 25px 6%;
+  background: #22231f;
+  color: #aaa99f;
+  display: flex;
+  justify-content: space-between;
+  font: 10px 'DM Mono', monospace;
+}
+.youtube-video {
+  position: relative;
+  width: 68%;
+  height: 320px;
+  margin: 80px 0 0 auto;
+  overflow: hidden;
+  background: #222;
+}
+
+.youtube-video iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+@media(max-width:700px) {
+  .side-nav {
+    left: 8px;
+  }
+
+  .side-nav a {
+    font-size: 8px;
+  }
+
+  .chapter,
+  .archive,
+  .comparison,
+  .ending {
+    padding: 90px 8%;
+  }
+
+  .hero {
+    padding: 130px 8% 70px;
+  }
+
+  .hero h1 {
+    letter-spacing: -4px;
+  }
+
+  .hero-bottom {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .text-row,
+  .film-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .small-image {
+    width: 100%;
+  }
+
+  .compare-image {
+    grid-template-columns: 1fr;
+  }
+
+  .compare-image img {
+    height: 240px;
+  }
+
+  .archive-header {
+    display: block;
+  }
+
+  .archive-intro {
+    margin-top: 20px;
+  }
+
+  .artwork-preview {
+    width: 180px;
+    margin: -35px 0 50px auto;
+  }
+
+  .artwork-preview img {
+    height: 115px;
+  }
+
+  .top {
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<nav class="side-nav">
+  <a href="#home">00</a>
+  <a href="#game">01</a>
+  <a href="#film">02</a>
+  <a href="#archive">03</a>
+  <a href="#compare">04</a>
+</nav>
+
+<!-- OPENING -->
+
+<header class="hero" id="home">
+
+  <div class="top">
+    <span>PARADISES ON SCREEN</span>
+    <span>AN INVESTIGATION / 2026</span>
+  </div>
+
+  <div class="hero-image">
+    <img src="images/ultima-thule.jpg" alt="Ultima Thule">
+  </div>
+
+  <div class="hero-content">
+    <div class="kicker">A DIGITAL ARCHIVE OF IMAGINED WORLDS</div>
+
+    <h1>
+      PARADISES<br>
+      <em>ON SCREEN.</em>
+    </h1>
+
+    <div class="hero-bottom">
+      <p>
+        From worlds we can enter to worlds we can only observe.
+        An exploration of digital paradises, imagined futures,
+        and the landscapes of collapse.
+      </p>
+
+      <a href="#game">SCROLL TO EXPLORE ↓</a>
+    </div>
+  </div>
+
+</header>
+
+<!-- GAME -->
+
+<section class="chapter" id="game">
+
+  <div class="chapter-label">01 — GAME / IMMERSION</div>
+
+  <h2>
+    A world<br>
+    <em>to enter.</em>
+  </h2>
+
+  <p class="lead">
+    A game world is more than an image.
+    It is a space designed to be explored.
+    The player moves through the environment,
+    discovering its atmosphere and spatial relationships.
+  </p>
+
+  <div class="visual">
+
+    <img src="images/ultima-thule.jpg"
+         alt="Ultima Thule in-game environment">
+
+    <button class="note"
+      style="top:28%;left:60%"
+      onclick="toggleNote(this)">
+      01
+      <span class="note-info">
+        The environment creates a sense of distance and isolation.
+        The player can move through this landscape.
+      </span>
+    </button>
+
+    <button class="note"
+      style="top:60%;left:35%"
+      onclick="toggleNote(this)">
+      02
+      <span class="note-info">
+        Scale and atmosphere make the world feel larger than the player.
+      </span>
+    </button>
+
+    <button class="note"
+  style="top:18%;left:25%"
+  onclick="toggleNote(this)">
+  03
+  <span class="note-info">
+    At first, Ultima Thule appears to represent the end of the world, 
+    filled with despair and desolation. However, as the player progresses through the journey, 
+    the environment gradually reveals the possibility of 
+    hope, survival, and renewal. 
+    The once-desolate landscape begins to take on a new meaning, 
+    shifting from a symbol of an ending to a place where 
+    new possibilities can emerge.
+  </span>
+</button>
+
+<button class="note"
+  style="top:45%;left:72%"
+  onclick="toggleNote(this)">
+  04
+  <span class="note-info">
+    Unusual colors and artificial light
+    create an environment that feels
+    distant from the natural world.
+  </span>
+</button>
+
+
+</button>
+
+  </div>
+
+  <div class="caption">
+    <span>FINAL FANTASY XIV — ULTIMA THULE</span>
+    <span>IMAGE 01 / GAME ENVIRONMENT</span>
+  </div>
+
+  <!-- OFFICIAL ARTWORK MINIATURE -->
+
+  <div class="artwork-preview" onclick="openArtwork()">
+
+    <div class="artwork-caption">
+      <span>OFFICIAL ARTWORK</span>
+      <span>↗</span>
+    </div>
+
+    <img src="images/ultima-thule-artwork.png"
+         alt="Official Ultima Thule artwork">
+
+  </div>
+
+  <!-- OFFICIAL ARTWORK POPUP -->
+
+  <div class="artwork-modal" id="artwork-modal"
+       onclick="closeArtwork()">
+
+    <button class="close-artwork"
+      onclick="closeArtwork(event)">×</button>
+
+    <img src="images/ultima-thule-artwork.png"
+         alt="Ultima Thule official artwork">
+
+    <p>
+      FINAL FANTASY XIV — ULTIMA THULE / OFFICIAL ARTWORK
+    </p>
+
+  </div>
+
+  <div class="text-row">
+
+    <h3>
+      To inhabit<br>
+      a digital world.
+    </h3>
+
+    <p>
+      Unlike a film, a game allows its audience to participate
+      in the environment. The landscape is not only seen from
+      a fixed perspective. It becomes a place to move through,
+      explore, and experience.
+    </p>
+
+  </div>
+
+  <div class="small-image youtube-video">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/-LsB68lOoMM"
+    title="Game Environmental Detail"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="caption">
+  <span>GAME ENVIRONMENTAL DETAIL</span>
+  <span>VIDEO / YOUTUBE</span>
+</div>
+
+</section>
+
+<!-- NIER: AUTOMATA -->
+
+<section class="chapter dark" id="nier">
+
+  <div class="chapter-label">02 — GAME / POST-APOCALYPTIC WORLD</div>
+
+  <h2>
+    A world<br>
+    <em>left behind.</em>
+  </h2>
+
+  <p class="lead">
+    NieR:Automata presents a post-apocalyptic world where
+    abandoned human environments are gradually reclaimed by nature.
+    The player explores the remains of civilization and encounters
+    new forms of life within these familiar but transformed spaces.
+  </p>
+
+  <div class="visual">
+
+    <img src="images/nier-automata.jpg"
+         alt="NieR:Automata city ruins reclaimed by nature">
+
+    <button class="note"
+      style="top:30%;left:35%"
+      onclick="toggleNote(this)">
+      01
+      <span class="note-info">
+        Abandoned buildings and overgrown structures
+        reveal how nature gradually reclaims
+        the remains of human civilization.
+      </span>
+    </button>
+
+    <button class="note"
+      style="top:65%;left:70%"
+      onclick="toggleNote(this)">
+      02
+      <span class="note-info">
+        The familiar urban environment becomes
+        unfamiliar through decay and the absence
+        of human activity.
+      </span>
+    </button>
+
+    <button class="note"
+  style="top:30%;right:25%"
+  onclick="toggleNote(this)">
+  03
+  <span class="note-info">
+    The ruins suggest that the world has continued 
+    to change long after human civilization disappeared. 
+    Weathering, vegetation, and environmental decay reveal the passage of time, 
+    making the landscape feel like a record of what has happened.
+  </span>
+</button>
+
+  </div>
+
+  <div class="caption">
+    <span>NIER: AUTOMATA</span>
+    <span>IMAGE 03 / GAME ENVIRONMENT</span>
+  </div>
+
+  <div class="text-row">
+
+    <h3>
+      Beauty within<br>
+      <em>decay.</em>
+    </h3>
+
+    <p>
+      The game combines ruined cities, abandoned amusement parks,
+      deserts, and flooded urban spaces. Despite the post-apocalyptic
+      setting, soft light, vegetation, and open landscapes create
+      moments of unexpected beauty. These environments evoke both
+      the absence of human civilization and the persistence of life.
+    </p>
+
+  </div>
+
+  <div class="small-image">
+    <img src="images/nier-detail.jpg"
+         alt="NieR:Automata environmental detail">
+  </div>
+
+  <div class="caption">
+    <span>NATURE / MEMORY / RENEWAL</span>
+    <span>IMAGE 04 / LANDSCAPE DETAIL</span>
+  </div>
+
+  <div class="text-row">
+
+    <h3>
+      A world that<br>
+      <em>continues.</em>
+    </h3>
+
+    <p>
+      Even after human civilization has disappeared, the world
+      continues to exist in different forms. Nature, wildlife,
+      and machine lifeforms occupy the remaining spaces, suggesting
+      that life can continue beyond the collapse of an established
+      civilization.
+    </p>
+
+  </div>
+<div class="small-image youtube-video">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/a9HiMeNxJ_w"
+    title="NieR:Automata Gameplay"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+
+<div class="caption">
+  <span>NIER: AUTOMATA</span>
+  <span>VIDEO / GAME ENVIRONMENT</span>
+</div>
+</section>
+
+
+<!-- FILM -->
+
+<section class="chapter dark" id="film">
+
+  <div class="chapter-label">02 — FILM / OBSERVATION</div>
+
+  <h2>
+    A world<br>
+    <em>to observe.</em>
+  </h2>
+
+  <p class="lead">
+    Cinema constructs worlds through framing, editing,
+    and perspective. We cannot enter these environments.
+    We experience them through the camera.
+  </p>
+
+  <div class="visual">
+    <img src="images/thedayaftertomorrow.jpg"
+         alt="Melancholia film still">
+  </div>
+
+  <div class="caption">
+    <span>MELANCHOLIA / 2011</span>
+    <span>IMAGE 03 / CINEMATIC LANDSCAPE</span>
+  </div>
+
+  <div class="text-row">
+
+    <h3>
+      To witness<br>
+      an imagined future.
+    </h3>
+
+    <p>
+      These films present different versions of paradise
+      and its disappearance. Some imagine environmental
+      collapse, while others question whether technological
+      comfort can become another form of isolation.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FILM ARCHIVE -->
+
+<section class="archive" id="archive">
+
+  <div class="archive-header">
+
+    <div>
+      <div class="chapter-label">03 — FILM ARCHIVE</div>
+      <h2>Six imagined<br>worlds.</h2>
+    </div>
+
+    <p class="archive-intro">
+      Select a film to explore its imagined environment
+      and its relationship to paradise, collapse, and escape.
+    </p>
+
+  </div>
+
+  <div class="film-layout">
+
+    <div class="film-list">
+
+      <button class="film-choice active" data-id="melancholia">
+        <span>Melancholia</span>
+        <span>2011</span>
+      </button>
+
+      <button class="film-choice" data-id="day">
+        <span>The Day After Tomorrow</span>
+        <span>2004</span>
+      </button>
+
+      <button class="film-choice" data-id="children">
+        <span>Children of Men</span>
+        <span>2006</span>
+      </button>
+
+      <button class="film-choice" data-id="annihilation">
+        <span>Annihilation</span>
+        <span>2018</span>
+      </button>
+
+      <button class="film-choice" data-id="road">
+        <span>The Road</span>
+        <span>2009</span>
+      </button>
+
+      <button class="film-choice" data-id="walle">
+        <span>WALL-E</span>
+        <span>2008</span>
+      </button>
+
+    </div>
+
+    <div class="film-preview">
+
+     <img id="film-image"
+     src="https://img.youtube.com/vi/6IZGwvxhXvw/hqdefault.jpg"
+     alt="Melancholia YouTube thumbnail">
+
+      <div class="film-info">
+
+        <small id="film-category">COSMIC COLLAPSE</small>
+
+        <h3 id="film-title">Melancholia</h3>
+
+        <p id="film-description">
+          The end of the world becomes an unexpectedly
+          beautiful spectacle, blurring destruction and beauty.
+        </p>
+
+        <a id="film-trailer"
+   target="_blank"
+   href="https://www.youtube.com/watch?v=6IZGwvxhXvw">
+  WATCH TRAILER ↗
+</a>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section class="comparison" id="compare">
+
+  <div class="chapter-label">
+    04 — DIFFERENT WAYS OF EXPERIENCING
+  </div>
+
+  <h2>
+    Enter or<br>
+    observe?
+  </h2>
+
+  <p class="comparison-intro">
+    Both games and films create imaginary environments.
+    But how we experience these environments changes
+    our relationship with the world.
+  </p>
+
+  <div class="compare-image">
+
+    <figure>
+      <img src="images/ultima-thule.jpg" alt="Game world">
+      <figcaption>
+        GAME / THE PLAYER MOVES THROUGH SPACE
+      </figcaption>
+    </figure>
+
+    <figure>
+      <img src="images/thedayaftertomorrow.jpg" alt="Film world">
+      <figcaption>
+        FILM / THE CAMERA FRAMES THE WORLD
+      </figcaption>
+    </figure>
+
+  </div>
+
+  <div class="toggle">
+
+    <div class="toggle-labels">
+      <span>INHABIT</span>
+      <span>OBSERVE</span>
+    </div>
+
+    <input type="range"
+           min="0" max="100"
+           value="50" id="range">
+
+    <div id="comparison-text">
+      Between inhabiting and observing.
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ENDING -->
+
+<section class="ending">
+
+  <div class="chapter-label">05 — THE QUESTION</div>
+
+  <h2>
+    Are digital paradises places to
+    <em>escape to,</em> or images we consume
+    to <em>escape reality?</em>
+  </h2>
+
+  <p>
+    PARADISES ON SCREEN<br>
+    A visual investigation into digital utopia.
+  </p>
+
+</section>
+
+<footer>
+  <span>PARADISES ON SCREEN</span>
+  <span>DIGITAL UTOPIA / 2026</span>
+</footer>
+
+<script>
+
+// Scroll progress
+
+window.addEventListener("scroll", function() {
+
+  const total =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const current = window.scrollY;
+
+  document.getElementById("progress").style.width =
+    (current / total * 100) + "%";
+
+});
+
+// Image notes
+
+function toggleNote(button) {
+  button.classList.toggle("open");
+}
+
+// Official artwork popup
+
+function openArtwork() {
+  document.getElementById("artwork-modal")
+    .classList.add("show");
+}
+
+function closeArtwork(event) {
+
+  if (event) {
+    event.stopPropagation();
+  }
+
+  document.getElementById("artwork-modal")
+    .classList.remove("show");
+
+}
+
+// Close popup with Escape key
+
+document.addEventListener("keydown", function(event) {
+
+  if (event.key === "Escape") {
+    closeArtwork();
+  }
+
+});
+
+// Film archive data
+
+
+// Film archive data
+
+const films = {
+
+  melancholia: {
+    title: "Melancholia",
+    category: "COSMIC COLLAPSE",
+    description:
+      "The end of the world becomes an unexpectedly beautiful spectacle, blurring destruction and beauty.",
+    image: "https://img.youtube.com/vi/6IZGwvxhXvw/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=6IZGwvxhXvw"
+  },
+
+  day: {
+    title: "The Day After Tomorrow",
+    category: "CLIMATE COLLAPSE",
+    description:
+      "Extreme climate events transform familiar landscapes into unfamiliar and hostile environments.",
+    image: "https://img.youtube.com/vi/Ku_IseK3xTc/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=Ku_IseK3xTc"
+  },
+
+  children: {
+    title: "Children of Men",
+    category: "DYSTOPIAN FUTURE",
+    description:
+      "A society facing the loss of its future reveals the fragile relationship between hope and survival.",
+    image: "https://img.youtube.com/vi/2VT2apoX90o/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=2VT2apoX90o"
+  },
+
+  annihilation: {
+    title: "Annihilation",
+    category: "NATURE & TRANSFORMATION",
+    description:
+      "An unfamiliar ecosystem transforms nature into something beautiful, unpredictable, and unsettling.",
+    image: "https://img.youtube.com/vi/89OP78l9oF0/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=89OP78l9oF0"
+  },
+
+  road: {
+    title: "The Road",
+    category: "POST-APOCALYPTIC WORLD",
+    description:
+      "A journey through a devastated landscape explores what remains after civilization disappears.",
+    image: "https://img.youtube.com/vi/bO8EqMsxOiU/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=bO8EqMsxOiU"
+  },
+
+  walle: {
+    title: "WALL-E",
+    category: "ARTIFICIAL PARADISE",
+    description:
+      "An abandoned Earth contrasts with a technologically sustained human paradise.",
+    image: "https://img.youtube.com/vi/CZ1CATNbXg0/hqdefault.jpg",
+    trailer: "https://www.youtube.com/watch?v=CZ1CATNbXg0"
+  }
+
+};
+
+// Film selection
+
+document.querySelectorAll(".film-choice").forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    document.querySelectorAll(".film-choice").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    this.classList.add("active");
+
+    const film = films[this.dataset.id];
+
+    document.getElementById("film-title").textContent =
+      film.title;
+
+    document.getElementById("film-category").textContent =
+      film.category;
+
+    document.getElementById("film-description").textContent =
+      film.description;
+
+    document.getElementById("film-image").src =
+      film.image;
+
+    document.getElementById("film-trailer").href =
+      film.trailer;
+
+  });
+
+});
+
+// Game vs Film slider
+
+document.getElementById("range").addEventListener("input", function() {
+
+  const value = Number(this.value);
+
+  const output =
+    document.getElementById("comparison-text");
+
+  if (value < 30) {
+
+    output.textContent =
+      "A world you can enter and explore.";
+
+  } else if (value < 70) {
+
+    output.textContent =
+      "Between inhabiting and observing.";
+
+  } else {
+
+    output.textContent =
+      "A world framed for you to observe.";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
+
